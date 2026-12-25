@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#100d20">
+<title>Gaming Zone</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#100d20;color:white;font-family:Arial,sans-serif}
+header{padding:20px;background:#1b1630;position:sticky;top:0;z-index:5}
+.logo{font-size:25px;font-weight:bold;color:#a78bfa}
+header p{color:#aaa;margin:6px 0}
+.search{width:100%;padding:14px;border-radius:12px;border:1px solid #51416d;background:#29213d;color:white;font-size:16px;margin-top:12px}
+nav{display:flex;gap:10px;overflow:auto;padding:15px}
+nav button{background:#29213d;color:white;border:1px solid #51416d;padding:11px 16px;border-radius:20px;white-space:nowrap}
+nav button.active{background:#8055ff}
+.hero{margin:15px;padding:25px 18px;border-radius:18px;background:linear-gradient(135deg,#5433a5,#211638)}
+.hero h1{font-size:27px}
+.hero p{color:#e1d9ff;line-height:1.5}
+h2{padding:0 16px;margin-top:28px}
+.games{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:15px}
+.card{background:#211c35;border:1px solid #40365b;border-radius:15px;overflow:hidden}
+.cover{height:115px;display:flex;align-items:center;justify-content:center;font-size:55px;background:linear-gradient(135deg,#44306b,#201b38)}
+.info{padding:12px}
+.info h3{font-size:16px;margin:5px 0 8px}
+.info p{font-size:12px;color:#aaa;min-height:28px}
+.tag{font-size:11px;color:#c4b5fd}
+.download{display:block;text-align:center;text-decoration:none;background:#8055ff;color:white;padding:11px 5px;border-radius:9px;font-size:13px;margin-top:10px}
+footer{text-align:center;padding:30px;color:#999}
+.empty{display:none;text-align:center;color:#aaa;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+<div class="logo">🎮 GAMING ZONE</div>
+<p>Ton univers de jeux préféré</p>
+<input class="search" id="search" placeholder="🔍 Rechercher un jeu..." oninput="filtrer()">
+</header>
+
+<nav id="categories">
+<button class="active" onclick="categorie('Tous',this)">Tous</button>
+<button onclick="categorie('Football',this)">⚽ Football</button>
+<button onclick="categorie('Battle Royale',this)">🔥 Battle Royale</button>
+<button onclick="categorie('Course',this)">🏎️ Course</button>
+<button onclick="categorie('Action',this)">⚔️ Action</button>
+</nav>
+
+<section class="hero">
+<h1>Bienvenue dans Gaming Zone !</h1>
+<p>Découvre les meilleurs jeux mobiles. Explore, télécharge et joue !</p>
+</section>
+
+<h2>🔥 Jeux populaires</h2>
+
+<div class="games" id="games">
+
+<div class="card" data-category="Football" data-name="efootball">
+<div class="cover">⚽</div>
+<div class="info">
+<span class="tag">FOOTBALL</span>
+<h3>eFootball</h3>
+<p>Entre dans l'univers du football.</p>
+<a class="download" target="_blank" href="https://play.google.com/store/search?q=eFootball&c=apps">Télécharger</a>
+</div>
+</div>
+
+<div class="card" data-category="Football" data-name="fc mobile">
+<div class="cover">🏆</div>
+<div class="info">
+<span class="tag">FOOTBALL</span>
+<h3>FC Mobile</h3>
+<p>Construis ton équipe de rêve.</p>
+<a class="download" target="_blank" href="https://play.google.com/store/search?q=EA%20SPORTS%20FC%20Mobile&c=apps">Télécharger</a>
+</div>
+</div>
+
+<div class="card" data-category="Battle Royale" data-name="free fire">
+<div class="cover">🔥</div>
+<div class="info">
+<span class="tag">BATTLE ROYALE</span>
+<h3>Free Fire</h3>
+<p>Survis et deviens le dernier joueur.</p>
+<a class="download" target="_blank" href="https://play.google.com/store/search?q=Free%20Fire&c=apps">Télécharger</a>
+</div>
+</div>
+
+<div class="card" data-category="Battle Royale" data-name="fortnite">
+<div class="cover">🪂</div>
+<div class="info">
+<span class="tag">BATTLE ROYALE</span>
+<h3>Fortnite</h3>
+<p>Explore et combats dans Fortnite.</p>
+<a class="download" target="_blank" href="https://www.fortnite.com/mobile/android">Télécharger</a>
+</div>
+</div>
+
+<div class="card" data-category="Battle Royale" data-name="bgmi">
+<div class="cover">🎯</div>
+<div class="info">
+<span class="tag">BATTLE ROYALE</span>
+<h3>BGMI</h3>
+<p>Découvre les combats multijoueurs.</p>
+<a class="download" target="_blank" href="https://play.google.com/store/search?q=BGMI&c=apps">Télécharger</a>
+</div>
+</div>
+
+<div class="card" data-category="Course" data-name="asphalt racing car">
+<div class="cover">🏎️</div>
+<div class="info">
+<span class="tag">COURSE</span>
+<h3>Asphalt Legends</h3>
+<p>Des courses automobiles spectaculaires.</p>
+<a class="download" target="_blank" href="https://play.google.com/store/search?q=Asphalt%20Legends&c=apps">Télécharger</a>
+</div>
+</div>
+
+<div class="card" data-category="Action" data-name="shadow fight">
+<div class="cover">🥷</div>
+<div class="info">
+<span class="tag">ACTION</span>
+<h3>Shadow Fight</h3>
+<p>Combats et défis passionnants.</p>
+<a class="download" target="_blank" href="https://play.google.com/store/search?q=Shadow%20Fight&c=apps">Télécharger</a>
+</div>
+</div>
+
+<div class="card" data-category="Course" data-name="car racing">
+<div class="cover">🚗</div>
+<div class="info">
+<span class="tag">COURSE</span>
+<h3>Car Racing</h3>
+<p>Découvre les jeux de course automobile.</p>
+<a class="download" target="_blank" href="https://play.google.com/store/search?q=Car%20Racing%20Games&c=apps">Découvrir</a>
+</div>
+</div>
+
+</div>
+
+<div class="empty" id="empty">Aucun jeu trouvé.</div>
+
+<footer>
+🎮 GAMING ZONE<br><br>
+Ton univers de jeux préféré.<br>
+© 2026 Gaming Zone
+</footer>
+
+<script>
+let choix="Tous";
+
+function filtrer(){
+const recherche=document.getElementById("search").value.toLowerCase();
+let visibles=0;
+
+document.querySelectorAll(".card").forEach(card=>{
+const nom=card.dataset.name;
+const cat=card.dataset.category;
+const okNom=nom.includes(recherche);
+const okCat=choix==="Tous"||cat===choix;
+card.style.display=okNom&&okCat?"block":"none";
+if(okNom&&okCat)visibles++;
+});
+document.getElementById("empty").style.display=visibles?"none":"block";
+}
+
+function categorie(nom,btn){
+choix=nom;
+document.querySelectorAll("nav button").forEach(b=>b.classList.remove("active"));
+btn.classList.add("active");
+filtrer();
+}
+</script>
+
+</body>
+ </html> 
